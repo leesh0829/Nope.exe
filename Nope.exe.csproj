@@ -14,5 +14,6 @@
   <ItemGroup>
     <Compile Remove="tests\**\*.cs" />
     <EmbeddedResource Include="Updates\Apply-Update.ps1" LogicalName="InstalledUpdates.Apply-Update.ps1" />
+    <EmbeddedResource Include="Updates\Launch-Update.ps1" LogicalName="InstalledUpdates.Launch-Update.ps1" />
   </ItemGroup>
 </Project>

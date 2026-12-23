@@ -21,6 +21,9 @@ jobs:
             10.0.x
       - name: Portable update rejection tests
         run: dotnet run --project tests/UpdateContract/UpdateContract.csproj -c Release
+      - name: Native update protocol fault and context tests
+        shell: pwsh
+        run: ./scripts/Test-UpdateProtocol.ps1
       - name: Publish native Windows single executable
         run: dotnet publish Nope.exe.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishTrimmed=false -p:EnableCompressionInSingleFile=false -o publish
       - name: Verify identity, icon, scripts and generate bounded update metadata

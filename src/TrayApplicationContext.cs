@@ -56,7 +56,8 @@ public sealed class TrayApplicationContext : ApplicationContext
         _updates = new InstalledUpdates.DesktopUpdateService("Nope", "leesh0829/Nope.exe",
             message => MessageBox.Show(message, "Nope", MessageBoxButtons.YesNo) == DialogResult.Yes,
             message => MessageBox.Show(message, "Nope"), message => updateItem.Text = message,
-            async () => { _cts.Cancel(); await _monitorTask; Exit(); });
+            () => { Exit(); return Task.CompletedTask; },
+            prepareShutdown: async () => { _cts.Cancel(); await _monitorTask; });
         updateItem.Click += async (_, _) => await _updates.CheckAsync(true);
         _updateTimer = new System.Windows.Forms.Timer { Interval = 3000 };
         _updateTimer.Tick += async (_, _) => { _updateTimer.Stop(); await _updates.CheckAsync(false); };
