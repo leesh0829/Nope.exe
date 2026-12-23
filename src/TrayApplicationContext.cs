@@ -14,6 +14,9 @@ public sealed class TrayApplicationContext : ApplicationContext
     private readonly AppConfig _config;
     private readonly ToolStripMenuItem _pauseResumeItem;
     private SettingsForm? _settingsForm;
+    private readonly InstalledUpdates.DesktopUpdateService _updates;
+    private readonly Task _monitorTask;
+    private readonly System.Windows.Forms.Timer _updateTimer;
 
     public TrayApplicationContext(
         MonitorService monitor,
@@ -34,20 +37,30 @@ public sealed class TrayApplicationContext : ApplicationContext
         menu.Items.Add(_pauseResumeItem);
         menu.Items.Add(new ToolStripMenuItem("로그 보기", null, (_, _) => OpenLogsFolder()));
         menu.Items.Add(new ToolStripMenuItem("설정 열기", null, (_, _) => OpenSettingsUi()));
+        var updateItem = new ToolStripMenuItem("업데이트 확인");
+        menu.Items.Add(updateItem);
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add(new ToolStripMenuItem("종료", null, (_, _) => Exit()));
 
         _notifyIcon = new NotifyIcon
         {
             Text = "Nope.exe - Window Auto Closer",
-            Icon = Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location) ?? SystemIcons.Application,
+            Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? SystemIcons.Application,
             ContextMenuStrip = menu,
             Visible = true,
         };
 
         _notifyIcon.DoubleClick += (_, _) => TogglePause();
 
-        _ = Task.Run(() => _monitor.RunAsync(_cts.Token));
+        _monitorTask = Task.Run(() => _monitor.RunAsync(_cts.Token));
+        _updates = new InstalledUpdates.DesktopUpdateService("Nope", "leesh0829/Nope.exe",
+            message => MessageBox.Show(message, "Nope", MessageBoxButtons.YesNo) == DialogResult.Yes,
+            message => MessageBox.Show(message, "Nope"), message => updateItem.Text = message,
+            async () => { _cts.Cancel(); await _monitorTask; Exit(); });
+        updateItem.Click += async (_, _) => await _updates.CheckAsync(true);
+        _updateTimer = new System.Windows.Forms.Timer { Interval = 3000 };
+        _updateTimer.Tick += async (_, _) => { _updateTimer.Stop(); await _updates.CheckAsync(false); };
+        _updateTimer.Start();
         _logger.Info("Tray mode started.");
     }
 
@@ -114,6 +127,7 @@ public sealed class TrayApplicationContext : ApplicationContext
     {
         if (disposing)
         {
+            _updateTimer.Dispose();
             _settingsForm?.Dispose();
             _notifyIcon.Dispose();
             _cts.Dispose();
