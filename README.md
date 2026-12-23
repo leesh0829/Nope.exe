@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/app-icon-v1/icon-256.png" alt="Nope icon" width="128" height="128" />
+</p>
+
 # Nope.exe
 
 Windows용 규칙 기반 창 자동 닫기(또는 최소화/숨김/프로세스 종료) 유틸리티입니다. 특정 프로그램 하드코딩 없이 `rules.json` 설정으로 동작합니다.
