@@ -21,6 +21,9 @@ jobs:
             10.0.x
       - name: Portable update rejection tests
         run: dotnet run --project tests/UpdateContract/UpdateContract.csproj -c Release
+      - name: Windows PowerShell 5.1 atomic state compatibility
+        shell: powershell
+        run: ./scripts/Test-StateProtocol.ps1
       - name: Native update protocol fault and context tests
         shell: pwsh
         run: ./scripts/Test-UpdateProtocol.ps1
