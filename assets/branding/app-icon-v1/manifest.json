@@ -1,0 +1,49 @@
+{
+  "project": "Nope",
+  "version": 1,
+  "generator": "OpenAI built-in imagegen",
+  "prompt": "Use case: logo-brand. Asset type: final production square app icon, one icon only. Style: beautifully crafted modern app icon, crisp bold illustrated shapes, subtle sculptural depth, restrained soft lighting, high contrast, clean silhouette readable at 32 pixels, polished indie software identity. Composition: square 1:1 canvas, fully opaque colored background filling the entire canvas edge to edge, center the main emblem inside the middle 72 percent, generous consistent safe margin, no outer frame, no presentation mockup. No lettering, no words, no watermark, no tiny details, no collage, no multiple icons. Project context: Nope. Subject: a single bold coral stop-hand symbol in front of a small ivory application window frame, representing a friendly utility that dismisses distracting windows; simple strong silhouette. Palette: dark charcoal plum background, coral red hand, warm ivory window outline.",
+  "scope": "Branding artwork only; no application configuration or runtime changes.",
+  "files": [
+    {
+      "file": "apple-touch-icon.png",
+      "sha256": "7e10be3a94c346243e913d940758506ea7d70486385144e93155228e6250efda"
+    },
+    {
+      "file": "icon-16.png",
+      "sha256": "0f22558e140eca62971f513290be7c54ba15ceab265090691423aa428c5df91a"
+    },
+    {
+      "file": "icon-192.png",
+      "sha256": "7f8f6928bdac6fddfce2c72a01dc5d9db2d41550f6d0dd63a8dbdd2cff58a6fd"
+    },
+    {
+      "file": "icon-256.png",
+      "sha256": "3c532c947fb501b7a4903bd978f33d2833518ef188a0bcf4b8173b1189688f63"
+    },
+    {
+      "file": "icon-32.png",
+      "sha256": "b695ce7a98141f13a0b1f6a6c6f1c08f792636a6d8437293836caa7b54280429"
+    },
+    {
+      "file": "icon-512.png",
+      "sha256": "0f10e29b1ee3c741597db75ed3dd5c14241c6d7fca70a41b9661f8b1ccb83456"
+    },
+    {
+      "file": "icon-64.png",
+      "sha256": "16deeafb4791a31004d5f4dc0057173e6f8d2b109334f499e373508704ac6f0d"
+    },
+    {
+      "file": "icon.ico",
+      "sha256": "590db4045fb01e74e3ac64b3d8d1e0bcb19ec34004479b40fefa7147a5f910d2"
+    },
+    {
+      "file": "icon.png",
+      "sha256": "68178629c2cd7f59119385394f8c3fd2161e0c8848f5c70f9b388662710f21aa"
+    },
+    {
+      "file": "source.png",
+      "sha256": "8324129470da2b37dba7d8873e3d2f24a9c32088e238a95ee703d40c09be1486"
+    }
+  ]
+}
