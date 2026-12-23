@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyName>Nope</AssemblyName>
+    <Product>Nope</Product>
+    <Version>1.0.1</Version>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
@@ -7,4 +11,10 @@
     <Nullable>enable</Nullable>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests\**\*.cs" />
+    <EmbeddedResource Include="Updates\Apply-Update.ps1" LogicalName="InstalledUpdates.Apply-Update.ps1" />
+    <EmbeddedResource Include="Updates\Launch-Update.ps1" LogicalName="InstalledUpdates.Launch-Update.ps1" />
+    <EmbeddedResource Include="Updates\StateProtocol.ps1" LogicalName="InstalledUpdates.StateProtocol.ps1" />
+  </ItemGroup>
 </Project>

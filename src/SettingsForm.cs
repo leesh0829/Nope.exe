@@ -20,6 +20,7 @@ public sealed class SettingsForm : Form
         _configService = configService;
         _logger = logger;
 
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
         Text = "Nope.exe 설정";
         Width = 1250;
         Height = 760;
