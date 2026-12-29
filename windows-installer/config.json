@@ -1,0 +1,14 @@
+{
+  "id": "Nope",
+  "name": "Nope",
+  "applicationId": "Nope",
+  "repository": "leesh0829/Nope.exe",
+  "versionSource": "Nope.exe.csproj",
+  "payload": "publish/Nope.exe",
+  "icon": "assets/app.ico",
+  "machineScope": false,
+  "output": "publish",
+  "executable": "Nope.exe",
+  "directory": "Nope",
+  "defaultFile": "rules.json"
+}
